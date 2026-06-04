@@ -1,6 +1,6 @@
 /**
  * MFI Dashboard App Router Root (App.tsx)
- * 
+ *
  * ? Coordinates sub-navigation routing inside the authenticated dashboard view.
  * ? Wraps layout layouts with `SidebarProvider` to coordinate toggle actions on different screen sizes.
  */
@@ -18,6 +18,7 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import Loans from './pages/Loans';
 import CreateLoan from './pages/CreateLoan';
 import { SidebarProvider } from './hooks/useSidebar';
+import SettingsPage from './pages/settings/SettingsPage';
 
 function DashboardAdmin() {
   // Override background colors globally for the dashboard admin views
@@ -31,10 +32,10 @@ function DashboardAdmin() {
         <Route path="/" element={<Layout />}>
           {/* Main Analytics Index Dashboard */}
           <Route index element={<Dashboard />} />
-          
-          {/* 
+
+          {/*
             * Cashrecova Product Sub-sections
-            * 
+            *
             * ? Non-dashboard items are linked to a consolidated `<PlaceholderPage />`
             * ? indicating future feature implementation details.
             */}
@@ -52,7 +53,7 @@ function DashboardAdmin() {
           <Route path="billing" element={<PlaceholderPage />} />
           <Route path="organizations" element={<PlaceholderPage />} />
           <Route path="api-integrations" element={<PlaceholderPage />} />
-          <Route path="settings" element={<PlaceholderPage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
     </SidebarProvider>
